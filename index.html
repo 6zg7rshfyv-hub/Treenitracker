@@ -623,29 +623,24 @@ const DAY_T4 = { title: "Selkä + rinta/hartiat vahvistus", day: "Selkä+vahvist
 // Toistohaarukka + kaksoisprogressio: kun kaikki sarjat menevät haarukan yläpäähän, nosta.
 const DAY_K1 = { title: "Koko keho · alavartalopaino", day: "Su · jalat + ylävartalo",
   exercises: [
-    { id:"ky",  name:"Takakyykky", sets:3, reps:"6–8", defaultWeight:100, note:"tai jalkaprässi (⇄) — vaihda 4 vk välein" },
+    { id:"ky",  name:"Takakyykky", sets:3, reps:"6–8", defaultWeight:100, note:"vuorottele 4 vk välein Bulgarian askelkyykyn kanssa (⇄)" },
     { id:"rdl", name:"Romanialainen maastaveto", sets:3, reps:"8–10", defaultWeight:100, note:"3 s lasku" },
     { id:"pu",  name:"Käsipainopunnerrus tasapenkillä", sets:3, reps:"6–8", defaultWeight:23, note:"kg/käsi · parisarja alasvedon kanssa" },
     { id:"av",  name:"Alasvetolaite", sets:3, reps:"8–10", defaultWeight:105, note:"parisarja penkin kanssa" },
-    { id:"bs",  name:"Bulgarian askelkyykky", sets:3, reps:"8–10/jalka", defaultWeight:22, note:"kg/käsi · parisarja koukistuksen kanssa" },
     { id:"ko",  name:"Jalan koukistus laitteessa", sets:3, reps:"8–10", bilateral:true, defaultWeight:{L:60,R:60}, note:"3 s lasku · ei tingitä" },
-    { id:"hab", name:"Lonkan loitonnus (abductor-laite)", sets:3, reps:"12–15", defaultWeight:85, note:"supersetti lähennyksen kanssa" },
-    { id:"had", name:"Lonkan lähennys (adductor-laite)", sets:3, reps:"12–15", defaultWeight:85, note:"nivusvammojen ehkäisy" },
+    { id:"had", name:"Lonkan lähennys (adductor-laite)", sets:3, reps:"12–15", defaultWeight:85, note:"nivusvammojen ehkäisy · supersetti kylkilankun kanssa" },
+    { id:"sp",  name:"Kylkilankku", sets:3, reps:"30s/puoli", defaultWeight:0, isTime:true },
   ]
 };
 const DAY_K2 = { title: "Koko keho · ylävartalopaino", day: "Ke · veto + työntö + core",
   exercises: [
     { id:"hp",   name:"Käsipainohartiaprässi (istuen)", sets:3, reps:"8–10", defaultWeight:15, note:"kg/käsi · parisarja soudun kanssa" },
     { id:"so",   name:"Soutuveto laitteessa", sets:3, reps:"8–10", defaultWeight:80, note:"parisarja pystypunnerruksen kanssa" },
-    { id:"vi",   name:"Vinopenkkipunnerrus käsipainoilla", sets:3, reps:"8–10", defaultWeight:22, note:"kg/käsi · parisarja yhden käden soudun kanssa" },
-    { id:"sk",   name:"Soutuveto kaapelilla, yksi käsi", sets:3, reps:"8–10/käsi", defaultWeight:22 },
-    { id:"pd",   name:"Rintojen lähennys (pec deck)", sets:3, reps:"12–15", defaultWeight:55, note:"supersetti kasvovedon kanssa" },
+    { id:"vi",   name:"Vinopenkkipunnerrus käsipainoilla", sets:3, reps:"8–10", defaultWeight:22, note:"kg/käsi · parisarja kasvovedon kanssa" },
     { id:"ks",   name:"Kasvoveto taljassa", sets:3, reps:"12–15", defaultWeight:75 },
-    { id:"htb1", name:"Yhden jalan lantionnosto tangolla", sets:3, reps:"10", bilateral:true, defaultWeight:{L:40,R:40}, note:"kevyt — 2–3 toistoa varaa (torstaina sähly)" },
+    { id:"pd",   name:"Rintojen lähennys (pec deck)", sets:3, reps:"12–15", defaultWeight:55 },
     { id:"poh",  name:"Pohkeennostot", sets:3, reps:"12–15", defaultWeight:150, note:"supersetti Pallofin kanssa" },
     { id:"pal",  name:"Pallof-painallus", sets:3, reps:"10–12/puoli", defaultWeight:15, note:"kierron vastustus" },
-    { id:"cr",   name:"Vatsarutistus taljassa", sets:3, reps:"10–12", defaultWeight:105, note:"supersetti kylkilankun kanssa" },
-    { id:"sp",   name:"Kylkilankku", sets:3, reps:"30s/puoli", defaultWeight:0, isTime:true },
   ]
 };
 const DAY_K3 = { title: "Ylävartalo (valinnainen)", day: "Pe · rinta + kädet",
@@ -663,7 +658,7 @@ const WARMUP = 'Lämmittely (~7 min): 3–4 min kuntopyörä · yhden jalan seis
 
 // Kiiretreeni: päivän 3 tärkeintä liikettä. Säilyttää takareiden 2×/vk -frekvenssin
 // ja veto/työntö-tasapainon myös silloin kun aikaa on vain ~30 min.
-// Fysioterapeutin määräämät olkapääliikkeet — mukana jokaisessa treenissä.
+// Fysioterapeutin määräämät olkapääliikkeet — mukana K2:ssa ja K3:ssa (ja vanhoissa T-päivissä), ei K1:ssä.
 // Liitetään startWorkout'issa, jotta ne tulevat myös kiiretreeniin.
 const FYSIO_OLKAPAA = [
   { id:"uk", name:"Olkanivelen ulkokierto", isRehab:false, sets:2, reps:12, bilateral:true, defaultWeight:{L:5,R:5}, note:"fysio · RIR 0–2" },
@@ -838,7 +833,7 @@ const INSTRUCTIONS = {
 // Kullekin liikkeelle korvaavia liikkeitä (kertavaihto treenin aikana; ei muuta
 // ohjelmaa pysyvästi). w = aloituspaino jos liikkeellä ei ole omaa historiaa.
 const ALTERNATIVES = {
-  ky:  [{id:'fpp',w:150},{id:'hs',w:60},{id:'go',w:24}],
+  ky:  [{id:'bs',w:22,reps:'8–10/jalka'},{id:'fpp',w:150},{id:'hs',w:60},{id:'go',w:24}],
   fp:  [{id:'fpp',w:150},{id:'bs',w:12},{id:'ak',w:12}],
   fpp: [{id:'ky',w:80},{id:'hs',w:60}],
   ko:  [{id:'sc',w:0},{id:'nc',w:0}],
@@ -1642,7 +1637,7 @@ function startWorkout(day, quick) {
   state.activeWorkout = {
     phase, day,
     week: state.currentWeek,
-    exercises: planned.concat(FYSIO_OLKAPAA).map(ex => buildExercise(ex, day)),
+    exercises: (day === 'K1' ? planned : planned.concat(FYSIO_OLKAPAA)).map(ex => buildExercise(ex, day)),
     quick: !!quick,
   };
   showTab('workout');
@@ -1690,7 +1685,7 @@ function swapExercise(ei, altId) {
       id: altId, name: nm.fi, en: nm.en,
       bilateral: !!a.bilateral, isTime: !!a.isTime, isRehab: cur.isRehab,
       defaultWeight: a.w, note: a.note,
-      sets: setCount, reps: cur.reps,
+      sets: setCount, reps: a.reps || cur.reps,
     };
   }
   const built = buildExercise(meta, w.day);
@@ -2748,7 +2743,7 @@ function buildCoachSummary() {
     L.push('- ' + _vk.map(m => MUSCLE_LABELS[m] + ' ' + _vol[m]).join(', '));
   }
   L.push('');
-  L.push('TAUSTA: 37v mies, 190 cm, n. 99 kg. Vasemman takareiden proksimaalinen avulsiokorjaus 29.1.2026, kuntoutus päättynyt ja palannut salibandyyn (treenit ti + to, pelit la). Yliliikkuvat olkapäät ja nilkat. Tavoitteet: lihaskasvu (painopiste ylävartalo/rinta), vammojen ehkäisy (eksentrinen takareisi, lähentäjät, lapatuki), rasvanpudotus n. -5 kg. Ohjelma: K1 su (raskas jalkapäivä) + K2 ke, valinnainen K3 pe.');
+  L.push('TAUSTA: 37v mies, 190 cm, n. 99 kg. Vasemman takareiden proksimaalinen avulsiokorjaus 29.1.2026, kuntoutus päättynyt ja palannut salibandyyn (treenit ti + to, pelit la). Yliliikkuvat olkapäät ja nilkat. Tavoitteet: lihaskasvu (painopiste ylävartalo/rinta), vammojen ehkäisy (eksentrinen takareisi, lähentäjät, lapatuki), rasvanpudotus n. -5 kg. Ohjelma: K1 su (raskas jalkapäivä, 7 liikettä) + K2 ke (7 liikettä + fysion olkapääliikkeet), valinnainen K3 pe. Liikemäärä karsittu tarkoituksella, jotta treeni mahtuu ~50–55 minuuttiin.');
   L.push('Pyydän palautetta edistymisestä, kuormituksen tasapainosta ja seuraavista askelista.');
   return L.join('\n');
 }
