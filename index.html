@@ -739,6 +739,24 @@ const NAMES = {
   tb:  { fi:"Tankopenkkipunnerrus",                en:"Barbell bench press" },
   pushup: { fi:"Punnerrus (kehonpaino)",           en:"Push-up" },
   bpp: { fi:"Tankopystypunnerrus",                 en:"Barbell overhead press" },
+  cp:  { fi:"Vaakapunnerruslaite (chest press)",   en:"Seated chest press machine" },
+  ip:  { fi:"Yläviistopunnerruslaite",             en:"Incline chest press machine" },
+  spm: { fi:"Pystypunnerruslaite",                 en:"Shoulder press machine" },
+  slc: { fi:"Sivunosto taljassa",                  en:"Cable lateral raise" },
+  sim: { fi:"Sivunostolaite",                      en:"Lateral raise machine" },
+  bcm: { fi:"Hauiskääntö taljassa",                en:"Cable biceps curl" },
+  hkl: { fi:"Hauiskääntölaite",                    en:"Biceps curl machine" },
+  hyp: { fi:"45° selkäojennus (takareisipainotteinen)", en:"45° back extension (hamstring bias)" },
+  brdl:{ fi:"B-asennon RDL käsipainoilla",         en:"B-stance dumbbell RDL" },
+  crdl:{ fi:"RDL taljassa",                        en:"Cable Romanian deadlift" },
+  rdf: { fi:"Takaolkapäälaite (käänteinen pec deck)", en:"Reverse pec deck" },
+  pohs:{ fi:"Pohkeennosto istuen",                 en:"Seated calf raise" },
+  poh1:{ fi:"Yhden jalan pohkeennosto",            en:"Single-leg calf raise" },
+  cop: { fi:"Copenhagen-lankku",                   en:"Copenhagen plank" },
+  lv:  { fi:"Leuanveto (tarvittaessa avustettu)",  en:"Pull-up (assisted if needed)" },
+  rsl: { fi:"Soutulaite rintatuella",              en:"Chest-supported row machine" },
+  ukt: { fi:"Ulkokierto taljassa (seisten)",       en:"Cable external rotation" },
+  ynt: { fi:"Y-nosto taljassa",                    en:"Cable Y-raise" },
   // legacy — ei aktiivisesti käytössä, mukana varalta
   go:  { fi:"Goblet-kyykky kahvakuulalla",         en:"Goblet squat" },
   ll:  { fi:"Yhden jalan lantionnosto lattialla",  en:"Single-leg hip thrust (floor)" },
@@ -812,6 +830,24 @@ const I = {
   slidercurl: { laite:"Liukukiekot, pyyhe sileällä lattialla tai jumppapallo.", suoritus:"Selinmakuu, kantapäät liukuvalla alustalla. Nosta lantio siltaan, vedä kantapäät kohti pakaroita, ojenna hitaasti jarruttaen. Pidä lantio ylhäällä. Aloita kahdella jalalla.", virhe:"Lantio putoaa ojennusvaiheessa tai ojennat liian nopeasti.", tuntuu:"Tuntuu takareidessä. Jarruta ojennus hitaasti." },
   bbbench: { laite:"Levytanko + penkki.", suoritus:"Selkä penkissä, lavat yhteen, jalat maassa. Laske tanko rinnalle hallitusti, työnnä ylös. Käytä varmistajaa tai turvatankoja raskaalla painolla. HUOM (yliliikkuvat olkapäät): käytä tarvittaessa lautaa tai pysäytä tanko hieman ennen rintaa — älä anna olkapään valua ääriasentoon.", virhe:"Kyynärpäät leviävät 90°; selkäkaari kasvaa liian suureksi.", tuntuu:"Tuntuu rinnassa ja ojentajissa. Ei olkapäässä terävänä." },
   pushup2: { laite:"Kehonpaino.", suoritus:"Kädet hartioita leveämmällä, keho suorana kantapäistä päähän. Laske rinta lähelle lattiaa, työnnä ylös. Skaalaa polvilta jos tarpeen. HUOM (yliliikkuvat olkapäät): laske rinta korkeintaan käsien tasolle, älä syvemmälle (esim. kahvojen tai levyjen päällä).", virhe:"Lantio roikkuu tai kyynärpäät leviävät suoraan sivulle.", tuntuu:"Tuntuu rinnassa, ojentajissa ja keskivartalossa." },
+  chestpress: { laite:"Vaakapunnerruslaite (seated chest press), esim. gym80.", suoritus:"Säädä istuin niin, että kahvat ovat rintalastan keskikohdan tasolla. Lavat taakse-alas ja selkä tiukasti selkänojaa vasten. Paina kahvat eteen lähes suoriksi, palauta hallitusti. Kyynärpäät noin 45–60° vartalosta. HUOM (yliliikkuvat olkapäät): pysäytä paluu, kun kädet ovat rintakehän linjassa — älä anna kahvojen vetää käsiä vartalolinjan taakse.", virhe:"Istuin liian matalalla (kahvat kaulan tasolla) tai olkapäät nousevat eteen yläasennossa.", tuntuu:"Tuntuu rinnassa ja ojentajissa. Ei olkapään etuosassa." },
+  inclinepress: { laite:"Yläviistopunnerruslaite (incline chest press), esim. gym80.", suoritus:"Säädä istuin niin, että ala-asennossa kahvat ovat ylärinnan tasolla, hieman solisluiden alapuolella. Lavat taakse-alas. Paina ylös ja hieman yhteen (laitteen rata lähentyy), purista rintaa yläasennossa ilman kyynärpäiden lukitusta. Laske hallitusti. HUOM (yliliikkuvat olkapäät): pysäytä lasku rintakehän linjaan, vaikka laite antaisi mennä syvemmälle. Pitkät kädet: käytä aloitusasennon säätöä, jos laitteessa on.", virhe:"Istuin liian matalalla, jolloin työ siirtyy etuolkapäähän.", tuntuu:"Tuntuu ylärinnassa. Ei niskassa eikä olkapään etuosassa." },
+  shoulderpressm: { laite:"Pystypunnerruslaite (shoulder press machine).", suoritus:"Säädä istuin niin, että kahvat ovat ala-asennossa olkapäiden tasolla tai hieman alempana. Selkä tukevasti selkänojaa vasten. Paina ylös, laske hallitusti. HUOM (yliliikkuvat olkapäät): kyynärpää korkeintaan hartialinjan tasolle ala-asennossa, ei lukitusta ylhäällä.", virhe:"Kaarrat alaselkää irti selkänojasta tai istuin on liian matalalla.", tuntuu:"Tuntuu olkapäissä ja ojentajissa. Ei alaselässä." },
+  cablelateral: { laite:"Alatalja, yksi kahva.", suoritus:"Seiso kylki taljaan päin, kahva vastakkaisessa kädessä vartalon edessä. Nosta käsi sivulle hartian korkeudelle kyynärpää hieman koukussa, laske hitaasti. Talja pitää vastuksen myös ala-asennossa, jossa käsipainolla ei ole kuormaa. Kirjaa paino per käsi.", virhe:"Heilautat vartalolla tai nostat yli hartiatason.", tuntuu:"Tuntuu olkapään sivuosassa. Ei niskassa." },
+  lateralm: { laite:"Sivunostolaite (lateral raise machine).", suoritus:"Säädä istuin niin, että olkanivel on laitteen kiertoakselin kohdalla. Kyynärvarret/kyynärpäät pehmusteita vasten. Nosta sivuille hartiatasolle, laske hallitusti.", virhe:"Hartiat nousevat korviin.", tuntuu:"Tuntuu olkapään sivuosassa." },
+  cablecurl: { laite:"Alatalja, suora tanko tai EZ-kahva.", suoritus:"Seiso lähellä taljaa, kyynärpäät kyljissä. Koukista kahva ylös, purista hauista, laske hitaasti suoraksi. Talja pitää vastuksen koko liikeradalla.", virhe:"Kyynärpäät karkaavat eteen tai heilautat vartalolla.", tuntuu:"Tuntuu hauiksessa." },
+  curlmachine: { laite:"Hauiskääntölaite (preacher/scott-tyyppinen).", suoritus:"Säädä istuin niin, että olkavarret lepäävät tuella ja kyynärpää on laitteen kiertoakselin kohdalla. Koukista ylös, laske hallitusti lähes suoraksi.", virhe:"Nostat olkapäät tai lantion irti istuimelta.", tuntuu:"Tuntuu hauiksessa, erityisesti ala-asennossa." },
+  backext45: { laite:"45° selkäojennuspenkki.", suoritus:"Säädä pehmuste niin, että lantio pääsee taittumaan vapaasti pehmusteen reunan yli (pehmuste reisien yläosassa, ei vatsalla). Kädet ristissä rinnalla tai levy rintaa vasten. Laske ylävartalo alas saranoiden lantiosta, selkä suorana, 3 s lasku. Nouse puristamalla pakarat ja takareidet, kunnes vartalo on suorassa linjassa jalkojen kanssa — ei yliojennusta. Kevyt koukku polvissa ja varpaat hieman ulos lisää takareisi- ja pakaratuntumaa.", virhe:"Liike tehdään pyöristämällä ja ojentamalla selkää eikä lantiosta, tai nousu jatkuu yliojennukseen.", tuntuu:"Tuntuu takareisien yläosassa ja pakaroissa. Ei alaselässä." },
+  bstance: { laite:"Käsipainot (kg/käsi).", suoritus:"Seiso niin, että etujalka kantaa noin 80 % painosta ja takajalan varpaat ovat tukena etujalan kantapään tasolla. Saranoi lantiosta taakse, käsipainot reisien edessä, polvi kevyessä koukussa. Laske kunnes etujalan takareisi venyy, nouse pakaraa puristaen. Tee kaikki toistot yhdellä jalalla ennen vaihtoa.", virhe:"Paino siirtyy takajalalle tai lantio kiertyy auki.", tuntuu:"Tuntuu etujalan takareidessä ja pakarassa." },
+  cablerdl: { laite:"Alatalja, köysi tai suora tanko.", suoritus:"Seiso lähellä taljaa selkä siihen päin tai kasvot kohti, kahva jalkojen välissä niin että vaijeri vetää lähes suoraan alas. Saranoi lantiosta taakse polvet kevyessä koukussa, 3 s lasku, nouse pakaroita puristaen. Hyvä tekniikka- ja vaihtoehtoliike; painopakka rajoittaa kuormaa.", virhe:"Seisot liian kaukana, jolloin vaijeri vetää eteen ja kuorma karkaa takareidestä.", tuntuu:"Tuntuu takareisissä ja pakaroissa. Ei alaselässä." },
+  reversefly: { laite:"Pec deck -laite käänteisesti (reverse fly) tai erillinen takaolkapäälaite.", suoritus:"Istu rinta selkänojaa vasten, kahvat hartioiden korkeudella. Vie kädet kaarella taakse sivuille kyynärpäät kevyessä koukussa, kunnes kädet ovat vartalon linjassa. Palauta hallitusti.", virhe:"Kohautat hartioita tai vedät käsivarsilla taakse ohi vartalolinjan.", tuntuu:"Tuntuu olkapäiden takaosassa ja lapojen välissä. Ei niskassa." },
+  seatedcalf: { laite:"Istuva pohjelaite (seated calf raise).", suoritus:"Päkiät alustalle, polvet 90°, pehmuste reisien päällä. Nouse päkiöille ylös, 1 s pito, laske syvään venytykseen. Painottaa leveää kantalihasta.", virhe:"Pomppiminen ja lyhyt liikerata.", tuntuu:"Tuntuu pohkeiden alaosassa." },
+  calf1: { laite:"Porras/koroke + käsipaino tai tuki kädelle.", suoritus:"Seiso yhdellä jalalla korokkeen reunalla kantapää vapaana. Nouse päkiälle ylös, 1 s pito, laske hallitusti syvälle. Paino käsipainona vastakkaisessa kädessä. HUOM (yliliikkuvat nilkat): pidä nilkka suorassa linjassa — isovarpaan tyvi painaa alustaa, nilkka ei kallistu ulos.", virhe:"Nilkka kallistuu sivulle tai liike tehdään pomppimalla.", tuntuu:"Tuntuu pohkeessa. Paljastaa puolierot." },
+  copenhagen: { laite:"Penkki.", suoritus:"Kylkilankkuasento, ylemmän jalan sisäreuna (helpompi: polvi, vaikeampi: nilkka) penkin päällä, alempi jalka vapaana penkin alla. Nosta lantio suoraan linjaan ja pidä. Aloita polviversiolla ja lyhyillä ajoilla. Vahvin näyttö nivusvammojen ehkäisyssä jalkapallossa.", virhe:"Lantio painuu alas tai kiertyy.", tuntuu:"Tuntuu ylemmän jalan nivusessa/lähentäjissä ja kyljessä. Ei terävää kipua nivusessa." },
+  pullup: { laite:"Leuanvetotanko tai avustettu leuanvetolaite.", suoritus:"Ote hieman hartioita leveämmin. Aloita lapojen painamisella alas, vedä rinta kohti tankoa, laske hallitusti suoriin käsiin. Avustetussa laitteessa kirjaa avustuspaino (pienenee kun kehityt).", virhe:"Heilautus tai puolikkaat toistot.", tuntuu:"Tuntuu leveässä selkälihaksessa ja hauiksessa." },
+  chestrow: { laite:"Soutulaite rintatuella (chest-supported row).", suoritus:"Rinta tukea vasten, tartu kahvoihin. Vedä kyynärpäät taakse lähelle kylkiä, purista lapaluut yhteen, palauta hallitusti. Rintatuki poistaa alaselän kuorman ja heilautuksen.", virhe:"Rinta irtoaa tuesta tai hartiat nousevat.", tuntuu:"Tuntuu lapojen välissä ja selän keskiosassa." },
+  extrotcable: { laite:"Talja kyynärpään korkeudella, yksi kahva. Fysion liikkeen vaihtoehto.", suoritus:"Seiso kylki taljaan päin, kahva kauempana olevassa kädessä, kyynärpää 90° ja kylkeä vasten (pyyhe väliin). Kierrä kämmenselkä ulos kivuttomaan ääriasentoon, palauta hitaasti. RIR 0–2.", virhe:"Kyynärpää irtoaa kyljestä tai vartalo kiertyy.", tuntuu:"Tuntuu olkapään takaosassa syvällä." },
+  cabley: { laite:"Kaksi alataljaa ristiin (tai yksi kerrallaan). Fysion liikkeen vaihtoehto.", suoritus:"Tartu taljoihin ristiin (vasen käsi oikeaan, oikea vasempaan). Nosta suorat kädet ylös vinottain Y-kirjaimeksi peukalot ylös, kunnes kädet ovat korvien linjassa. Aloita lapaluusta, laske hallitusti. Kevyt paino.", virhe:"Hartiat nousevat korviin.", tuntuu:"Tuntuu lapaluun alaosassa ja yläselässä." },
   bbohp: { laite:"Levytanko.", suoritus:"Seisten, tanko olkapäiltä. Työnnä suoraan ylös pään yli, keskivartalo tiukkana. Älä notkista alaselkää. Laske hallitusti olkapäille. HUOM (yliliikkuvat olkapäät): hallittu liikerata ilman lukitusta ylhäällä; tanko laskeutuu leuan tasolle, ei alemmas.", virhe:"Notkistat alaselkää ja työnnät tangon liian eteen.", tuntuu:"Tuntuu olkapäissä ja ojentajissa. Ei alaselässä." },
 };
 
@@ -827,44 +863,73 @@ const INSTRUCTIONS = {
   jt:I.snatch, kp:I.mbkick, kl:I.mbhip,
   ak:I.lunge, hab:I.abductor, had:I.adductor,
   fpp:I.legpress2, hs:I.hacksquat, rdl:I.rdl, htb:I.hipthrustbar, htb1:I.hipthrust1bar, uk:I.extrot, yn:I.yraise, pal:I.pallof, sc:I.slidercurl, tb:I.bbbench, pushup:I.pushup2, bpp:I.bbohp,
+  cp:I.chestpress, ip:I.inclinepress, spm:I.shoulderpressm, slc:I.cablelateral, sim:I.lateralm, bcm:I.cablecurl, hkl:I.curlmachine,
+  hyp:I.backext45, brdl:I.bstance, crdl:I.cablerdl, rdf:I.reversefly, pohs:I.seatedcalf, poh1:I.calf1, cop:I.copenhagen,
+  lv:I.pullup, rsl:I.chestrow, ukt:I.extrotcable, ynt:I.cabley,
 };
 
 // ── VAIHTOEHTOISET LIIKKEET ───────────────────────────────────────────────────
 // Kullekin liikkeelle korvaavia liikkeitä (kertavaihto treenin aikana; ei muuta
 // ohjelmaa pysyvästi). w = aloituspaino jos liikkeellä ei ole omaa historiaa.
 const ALTERNATIVES = {
+  // ── Kausiohjelman liikkeet (K1–K3 + fysion olkapää): jokaisella vähintään yksi vaihtoehto
   ky:  [{id:'bs',w:22,reps:'8–10/jalka'},{id:'fpp',w:150},{id:'hs',w:60},{id:'go',w:24}],
+  rdl: [{id:'hyp',w:10,reps:'10–12',note:'levy rintaa vasten · 3 s lasku'},{id:'brdl',w:20,reps:'8–10/jalka',note:'kg/käsi'},{id:'crdl',w:60,reps:'10–12',note:'3 s lasku'},{id:'md',w:100,reps:'6–8'}],
+  pu:  [{id:'cp',w:60,reps:'8–10'},{id:'tb',w:70},{id:'vi',w:20},{id:'pushup',w:0,reps:'10–15'}],
+  vi:  [{id:'ip',w:50,reps:'8–10'},{id:'cp',w:60},{id:'pu',w:22},{id:'pushup',w:0,reps:'10–15'}],
+  hp:  [{id:'spm',w:40,reps:'8–10'},{id:'sh',w:15},{id:'bpp',w:35}],
+  si:  [{id:'slc',w:5,reps:'12–15/käsi'},{id:'sim',w:20}],
+  bk:  [{id:'bcm',w:25},{id:'hkl',w:25},{id:'hk',w:13}],
+  av:  [{id:'av2',w:90},{id:'lv',w:0,reps:'6–10'}],
+  so:  [{id:'rsl',w:60},{id:'sv',w:50},{id:'sk',w:22,reps:'8–10/käsi'}],
+  ko:  [{id:'nc',w:0,reps:'3–6',note:'aloita lyhyellä liikeradalla'},{id:'sc',w:0,reps:'8–10'}],
+  had: [{id:'cop',w:0,isTime:true,reps:'20–30s/puoli',note:'aloita polviversiolla'},{id:'hab',w:85}],
+  sp:  [{id:'pl',w:0,isTime:true,reps:'45s'},{id:'cop',w:0,isTime:true,reps:'20–30s/puoli'}],
+  ks:  [{id:'rdf',w:40},{id:'ynt',w:3}],
+  pd:  [{id:'cp',w:60,reps:'10–12'},{id:'pu',w:20},{id:'vi',w:16}],
+  poh: [{id:'pohs',w:60},{id:'poh1',w:{L:10,R:10},bilateral:true,reps:'10–12'}],
+  pal: [{id:'wc',w:20,reps:'10–12/puoli'},{id:'rt',w:60}],
+  tp:  [{id:'to',w:12},{id:'pushup',w:0,reps:'10–15'}],
+  uk:  [{id:'ukt',w:{L:5,R:5},bilateral:true}],
+  yn:  [{id:'ynt',w:3}],
+  // ── Muut (vanhat ohjelmat ja kirjastosta lisätyt)
   fp:  [{id:'fpp',w:150},{id:'bs',w:12},{id:'ak',w:12}],
   fpp: [{id:'ky',w:80},{id:'hs',w:60}],
-  ko:  [{id:'sc',w:0},{id:'nc',w:0}],
+  hs:  [{id:'fpp',w:150},{id:'ky',w:80}],
   md:  [{id:'rdl',w:60},{id:'htb',w:60}],
+  hyp: [{id:'rdl',w:80},{id:'brdl',w:20},{id:'crdl',w:60}],
+  brdl:[{id:'rdl',w:80},{id:'hyp',w:10}],
+  crdl:[{id:'rdl',w:80},{id:'hyp',w:10}],
   la:  [{id:'htb1',w:{L:20,R:20},bilateral:true},{id:'htb',w:60},{id:'ll',w:0}],
   htb: [{id:'htb1',w:{L:20,R:20},bilateral:true},{id:'la',w:{L:12.5,R:12.5},bilateral:true},{id:'ll',w:0}],
   htb1:[{id:'la',w:{L:12.5,R:12.5},bilateral:true},{id:'htb',w:60},{id:'ll',w:0}],
   ak:  [{id:'bs',w:12},{id:'fpp',w:150}],
   bs:  [{id:'ak',w:12},{id:'fpp',w:150}],
-  pu:  [{id:'tb',w:50},{id:'vi',w:16},{id:'pd',w:35},{id:'pushup',w:0}],
-  vi:  [{id:'pu',w:20},{id:'pd',w:35},{id:'pushup',w:0}],
-  pd:  [{id:'pu',w:20},{id:'vi',w:16},{id:'pushup',w:0}],
-  hp:  [{id:'sh',w:16},{id:'bpp',w:30}],
-  sh:  [{id:'hp',w:18},{id:'bpp',w:30}],
-  av:  [{id:'av2',w:80}],
-  so:  [{id:'sv',w:50},{id:'sk',w:20}],
+  cp:  [{id:'pu',w:22},{id:'tb',w:70}],
+  ip:  [{id:'vi',w:20},{id:'cp',w:60}],
+  spm: [{id:'hp',w:15},{id:'sh',w:15}],
+  sh:  [{id:'hp',w:18},{id:'spm',w:40},{id:'bpp',w:30}],
+  slc: [{id:'si',w:7},{id:'sim',w:20}],
+  sim: [{id:'si',w:7},{id:'slc',w:5}],
+  bcm: [{id:'bk',w:13},{id:'hkl',w:25}],
+  hkl: [{id:'bk',w:13},{id:'bcm',w:25}],
+  rsl: [{id:'so',w:80},{id:'sv',w:50}],
+  lv:  [{id:'av',w:100}],
+  rdf: [{id:'ks',w:70}],
+  pohs:[{id:'poh',w:150}],
+  poh1:[{id:'poh',w:150}],
+  cop: [{id:'had',w:85}],
   hab: [{id:'had',w:45}],
-  had: [{id:'hab',w:45}],
   oj:  [{id:'go',w:24},{id:'fpp',w:150},{id:'hs',w:60}],
-  tp:  [{id:'to',w:12},{id:'pushup',w:0}],
   to:  [{id:'tp',w:55}],
-  bk:  [{id:'hk',w:14}],
-  hk:  [{id:'bk',w:14}],
+  hk:  [{id:'bk',w:14},{id:'bcm',w:25}],
   ks2: [{id:'bk',w:14},{id:'hk',w:14}],
   rt:  [{id:'wc',w:20}],
   wc:  [{id:'rt',w:90}],
   pl:  [{id:'sp',w:0,isTime:true}],
-  sp:  [{id:'pl',w:0,isTime:true}],
   cr:  [{id:'hl',w:0}],
   hl:  [{id:'cr',w:90}],
-  sv:  [{id:'so',w:65},{id:'sk',w:20}],
+  sv:  [{id:'so',w:65},{id:'sk',w:20},{id:'rsl',w:60}],
 };
 
 // ── LIIKEKIRJASTO ─────────────────────────────────────────────────────────────
@@ -877,6 +942,9 @@ const LIB = {
   rdl: {m:'takareisi', w:60, s:3, r:10},
   sc:  {m:'takareisi', w:0,  s:3, r:10},
   nc:  {m:'takareisi', w:0,  s:3, r:6},
+  hyp: {m:'takareisi', w:10, s:3, r:'10–12'},
+  brdl:{m:'takareisi', w:20, s:3, r:'8–10/jalka'},
+  crdl:{m:'takareisi', w:60, s:3, r:'10–12'},
   // Pakara
   la:  {m:'pakara', w:{L:12.5,R:12.5}, s:3, r:10, bil:true},
   htb: {m:'pakara', w:60, s:3, r:10},
@@ -884,6 +952,8 @@ const LIB = {
   uk:  {m:'hartiat', w:{L:5,R:5}, s:2, r:12, bil:true},
   pal: {m:'keskivartalo', w:15, s:3, r:'10–12/puoli'},
   yn:  {m:'hartiat', w:2, s:2, r:12},
+  ukt: {m:'hartiat', w:{L:5,R:5}, s:2, r:12, bil:true},
+  ynt: {m:'hartiat', w:3, s:2, r:12},
   ll:  {m:'pakara', w:0,  s:3, r:12},
   // Etureisi
   ky:  {m:'etureisi', w:90, s:4, r:8},
@@ -897,30 +967,44 @@ const LIB = {
   // Lonkka
   hab: {m:'lonkka', w:45, s:3, r:15},
   had: {m:'lonkka', w:45, s:3, r:15},
+  cop: {m:'lonkka', w:0, s:3, r:'20–30s/puoli', time:true},
   // Pohkeet
   poh: {m:'pohkeet', w:60, s:3, r:15},
+  pohs:{m:'pohkeet', w:60, s:3, r:'12–15'},
+  poh1:{m:'pohkeet', w:{L:10,R:10}, s:3, r:'10–12', bil:true},
   // Rinta
   pu:  {m:'rinta', w:20, s:4, r:8},
   vi:  {m:'rinta', w:16, s:3, r:10},
   pd:  {m:'rinta', w:35, s:3, r:12},
   tb:  {m:'rinta', w:50, s:3, r:8},
   pushup: {m:'rinta', w:0, s:3, r:12},
+  cp:  {m:'rinta', w:60, s:3, r:'8–10'},
+  ip:  {m:'rinta', w:50, s:3, r:'8–10'},
   // Hartiat
   hp:  {m:'hartiat', w:18, s:4, r:8},
   sh:  {m:'hartiat', w:16, s:3, r:10},
   si:  {m:'hartiat', w:8,  s:4, r:12},
   bpp: {m:'hartiat', w:30, s:3, r:8},
+  spm: {m:'hartiat', w:40, s:3, r:'8–10'},
+  slc: {m:'hartiat', w:5, s:3, r:'12–15/käsi'},
+  sim: {m:'hartiat', w:20, s:3, r:'12–15'},
+  rdf: {m:'hartiat', w:40, s:3, r:'12–15'},
   // Selkä
   av:  {m:'selka', w:85, s:4, r:10},
   so:  {m:'selka', w:65, s:4, r:10},
   sk:  {m:'selka', w:20, s:3, r:12},
   sv:  {m:'selka', w:50, s:3, r:10},
+  av2: {m:'selka', w:85, s:3, r:'8–10'},
   ks:  {m:'selka', w:60, s:3, r:15},
+  rsl: {m:'selka', w:60, s:3, r:'8–10'},
+  lv:  {m:'selka', w:0, s:3, r:'6–10'},
   // Kädet
   bk:  {m:'kadet', w:14, s:3, r:12},
   hk:  {m:'kadet', w:14, s:3, r:12},
   tp:  {m:'kadet', w:55, s:3, r:12},
   to:  {m:'kadet', w:12, s:3, r:12},
+  bcm: {m:'kadet', w:25, s:3, r:'10–12'},
+  hkl: {m:'kadet', w:25, s:3, r:'10–12'},
   // Keskivartalo
   cr:  {m:'keskivartalo', w:90, s:3, r:15},
   rt:  {m:'keskivartalo', w:90, s:3, r:15},
@@ -1675,7 +1759,12 @@ function swapExercise(ei, altId) {
   let meta;
   if (altId === origId) {
     // Palauta alkuperäinen ohjelman määrittelystä
-    const src = PROGRAM[w.phase][w.day].exercises.find(e => e.id === origId);
+    let src = PROGRAM[w.phase][w.day].exercises.find(e => e.id === origId)
+           || FYSIO_OLKAPAA.find(e => e.id === origId);
+    if (!src) {  // kirjastosta lisätty liike
+      const L = LIB[origId] || {}, nm = NAMES[origId] || { fi: origId, en: '' };
+      src = { id: origId, name: nm.fi, en: nm.en, reps: L.r, defaultWeight: L.w, bilateral: !!L.bil, isTime: !!L.time };
+    }
     meta = { ...src, sets: setCount };
   } else {
     const a = (ALTERNATIVES[origId] || []).find(x => x.id === altId);
@@ -1690,6 +1779,7 @@ function swapExercise(ei, altId) {
   }
   const built = buildExercise(meta, w.day);
   built.origId = origId;
+  if (cur.extra) built.extra = true;
   w.exercises[ei] = built;
   state.swapOpen = null;
   render();
