@@ -28,14 +28,20 @@ label{display:block;font-size:14px;color:var(--muted)}label input,label select{c
 .yearlink svg{color:var(--ice)}.yearlink small{margin-top:4px;font-weight:450}.phase[open],.guide[open]{border:1px solid #3a5073}.phase summary{font-size:18px}.phase summary .tag{display:inline-block;margin-left:5px}.guide p{font-size:15px;color:#d4ddea;margin:12px 0;line-height:1.55}.phase p{font-size:15px;margin-top:8px}.phase textarea{font:inherit;font-size:16px;width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}.order{display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--line)}.order .item{flex:1;border:0}.order .handle{touch-action:none;cursor:grab;color:var(--ice);width:38px;min-width:38px;padding:4px;background:transparent;font-size:22px}.order .shift{padding:5px;width:38px;min-width:38px;color:var(--ice)}.order.moving{opacity:.5}.order.target{box-shadow:inset 0 2px var(--ice);background:var(--soft)}.dock .orderbtn{font-size:13px;padding:8px;display:grid;place-items:center;gap:0;min-width:78px;background:var(--card);color:var(--ice)}
 .fix{padding:10px 0;line-height:1.55}.fix summary{color:var(--ice);font-size:14px}.fix .green,.fix .blue{font-size:14px;font-weight:600}.fix select{max-width:100%}.fix small{overflow-wrap:anywhere}
 .effGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:12px 0}.effGrid button{flex-direction:column;line-height:1.16;gap:4px;padding:8px 3px;font-size:13px;overflow-wrap:anywhere;min-height:62px}.effGrid small{font-size:11px;font-weight:450;color:var(--muted)}.effGrid button.on,.effTabs button.on{box-shadow:inset 0 0 0 1.5px var(--ice)}.effTabs{display:flex;gap:6px;margin:10px 0 0;flex-wrap:wrap}.effTabs button{flex:1;min-width:44px;font-size:14px;padding:6px}.efforts .bare{min-height:40px}.efforts{padding:13px}
+.pullSteps,.pullInputs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:12px 0}
+.pullInputs{grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:10px}
+.pullInputs label,.pullInputs input{min-width:0;max-width:100%}.pullInputs input{padding:9px 6px}
+.pullSteps>div{background:var(--bg);border-radius:11px;text-align:center;padding:9px 0;font-size:16px}
+.pullSteps .hit{background:var(--done);color:var(--ok)}.pullSteps span{display:block;font-size:12px}
+#pullCard{scroll-margin-top:12px}#pullCard .stat{font-size:23px}
 </style></head>
 <body><div id="warn" role="alert"></div><main></main><div class="dock"></div><nav></nav><div id="note" role="status"></div><input hidden type="file" id="fixfile" accept=".json,application/json"><input hidden type="file" id="file" accept=".json,application/json">
 <script>
 (()=>{
 'use strict';
 
-const CAT={"oj":["Jalan ojennus laitteessa","etureisi"],"ko":["Reidenkoukistus","takareisi"],"fp":["Yhden jalan jalkaprässi","etureisi"],"pu":["Käsipainopenkki","rinta"],"hp":["Pystypunnerrus istuen","hartiat"],"tp":["Ojentajan taljaveto","kadet"],"ky":["Takakyykky","etureisi"],"md":["Maastaveto trap-tangolla","takareisi"],"av":["Alasvetolaite","selka"],"so":["Soutuveto laitteessa","selka"],"bk":["Hauiskääntö käsipainoilla","kadet"],"rt":["Vartalon kierto (laite)","keskivartalo"],"pl":["Lankku","keskivartalo"],"cr":["Vatsarutistus taljassa","keskivartalo"],"fp2":["Kasvoveto taljassa","selka"],"vi":["Vinopenkki","rinta"],"si":["Sivunostot käsipainoilla","hartiat"],"to":["Ojentajan ojennus pään yli","kadet"],"hk":["Vasarakääntö käsipainoilla","kadet"],"pd":["Rintojen lähennys (pec deck)","rinta"],"poh":["Pohkeennostot","pohkeet"],"ak":["Askelkyykky käsipainoilla","etureisi"],"hab":["Lonkan loitonnus (abductor-laite)","lonkka"],"had":["Lonkan lähennys (adductor-laite)","lonkka"],"fpp":["Jalkaprässi · painopakka","etureisi"],"hs":["Hack-kyykky","etureisi"],"rdl":["Romanialainen maastaveto","takareisi"],"htb":["Lantionnosto tangolla","pakara"],"pal":["Pallof-painallus","keskivartalo"],"sc":["Liukukelkkakoukistus","takareisi"],"tb":["Tankopenkkipunnerrus","rinta"],"pushup":["Punnerrus (kehonpaino)","rinta"],"cp":["Vaakapunnerruslaite","rinta"],"ip":["Vinopenkkiprässi","rinta"],"spm":["Pystypunnerruslaite","hartiat"],"slc":["Sivunosto taljassa","hartiat"],"bcm":["Hauiskääntö taljassa","kadet"],"hkl":["Hauiskääntölaite","kadet"],"hyp":["45° selkäojennus (takareisipainotteinen)","takareisi"],"pohs":["Pohkeennosto istuen","pohkeet"],"lv":["Leuanveto (tarvittaessa avustettu)","selka"],"rsl":["Soutu rintatuella","selka"],"bs":["Bulgarian askelkyykky","etureisi"],"ll":["Yhden jalan lantionnosto lattialla","pakara"],"press1":["Jalkaprässi · levy 1","etureisi"],"press2":["Jalkaprässi · levy 2","etureisi"],"pulley":["Alataljasoutu","selka"],"fly":["Ristikkäistalja","rinta"],"rear":["Takaolkapääviparit","hartiat"]};
-const plan=[[["pu cp tb vi",3,6,10,150],["rsl so pulley",3,8,12,120],["ky hs fpp press1 press2",3,6,10,180],["ko sc",2,10,15,90],["pd fly",2,10,15,90],["av lv",2,8,12,120],["si slc",3,12,18,75],["bk bcm hkl hk",2,8,12,90]],[["hp spm",3,8,12,120],["av lv",3,8,12,120],["rdl hyp htb",2,8,10,150],["ip vi cp pu",3,8,12,120],["fpp press1 press2 hs",3,10,15,150],["so pulley rsl",2,8,12,120],["si slc",3,12,18,75],["bk bcm hkl hk",2,8,12,90]],[["cp pu ip",2,8,12,120],["fp2 rear",2,12,18,75],["ko sc",2,10,15,90],["slc si",2,12,18,75],["hk bk bcm",2,10,15,75],["tp to",2,10,15,75],["poh pohs",2,10,15,75],["pal cr pl",2,10,15,60]]];
+const CAT={"oj":["Jalan ojennus laitteessa","etureisi"],"ko":["Reidenkoukistus","takareisi"],"fp":["Yhden jalan jalkaprässi","etureisi"],"pu":["Käsipainopenkki","rinta"],"hp":["Pystypunnerrus istuen","hartiat"],"tp":["Ojentajan taljaveto","kadet"],"ky":["Takakyykky","etureisi"],"md":["Maastaveto trap-tangolla","takareisi"],"av":["Gym80-alasveto","selka"],"lat":["Ylätalja","selka"],"so":["Soutuveto laitteessa","selka"],"bk":["Hauiskääntö käsipainoilla","kadet"],"rt":["Vartalon kierto (laite)","keskivartalo"],"pl":["Lankku","keskivartalo"],"cr":["Vatsarutistus taljassa","keskivartalo"],"fp2":["Kasvoveto taljassa","selka"],"vi":["Vinopenkki","rinta"],"si":["Sivunostot käsipainoilla","hartiat"],"to":["Ojentajan ojennus pään yli","kadet"],"hk":["Vasarakääntö käsipainoilla","kadet"],"pd":["Rintojen lähennys (pec deck)","rinta"],"poh":["Pohkeennostot","pohkeet"],"ak":["Askelkyykky käsipainoilla","etureisi"],"hab":["Lonkan loitonnus (abductor-laite)","lonkka"],"had":["Lonkan lähennys (adductor-laite)","lonkka"],"fpp":["Jalkaprässi · painopakka","etureisi"],"hs":["Hack-kyykky","etureisi"],"rdl":["Romanialainen maastaveto","takareisi"],"htb":["Lantionnosto tangolla","pakara"],"pal":["Pallof-painallus","keskivartalo"],"sc":["Liukukelkkakoukistus","takareisi"],"tb":["Tankopenkkipunnerrus","rinta"],"pushup":["Punnerrus (kehonpaino)","rinta"],"cp":["Vaakapunnerruslaite","rinta"],"ip":["Vinopenkkiprässi","rinta"],"spm":["Pystypunnerruslaite","hartiat"],"slc":["Sivunosto taljassa","hartiat"],"bcm":["Hauiskääntö taljassa","kadet"],"hkl":["Hauiskääntölaite","kadet"],"hyp":["45° selkäojennus (takareisipainotteinen)","takareisi"],"pohs":["Pohkeennosto istuen","pohkeet"],"lv":["Leuanveto (tarvittaessa avustettu)","selka"],"rsl":["Soutu rintatuella","selka"],"bs":["Bulgarian askelkyykky","etureisi"],"ll":["Yhden jalan lantionnosto lattialla","pakara"],"press1":["Jalkaprässi · levy 1","etureisi"],"press2":["Jalkaprässi · levy 2","etureisi"],"pulley":["Alataljasoutu","selka"],"fly":["Ristikkäistalja","rinta"],"rear":["Takaolkapääviparit","hartiat"]};
+const plan=[[["pu cp tb vi",3,6,10,150],["rsl so pulley",3,8,12,120],["ky hs fpp press1 press2",3,6,10,180],["ko sc",2,10,15,90],["pd fly",2,10,15,90],["av lat lv",2,12,20,120],["si slc",3,12,18,75],["bk bcm hkl hk",2,8,12,90]],[["hp spm",3,8,12,120],["lat av lv",3,8,12,120],["rdl hyp htb",2,8,10,150],["ip vi cp pu",3,8,12,120],["fpp press1 press2 hs",3,10,15,150],["so pulley rsl",2,8,12,120],["si slc",3,12,18,75],["bk bcm hkl hk",2,8,12,90]],[["cp pu ip",2,8,12,120],["fp2 rear",2,12,18,75],["ko sc",2,10,15,90],["slc si",2,12,18,75],["hk bk bcm",2,10,15,75],["tp to",2,10,15,75],["poh pohs",2,10,15,75],["pal cr pl",2,10,15,60]]];
 const titles=['Rinta ja soutu','Hartiat ja selkä','Lisätreeni'];
 const isMain=s=>s.program==='upper35'&&(s.day==='K1'||s.day==='K2');
 const titleFor=(k,a)=>a&&a.program!=='upper35'?'Koko keho':titles[k];
@@ -48,17 +54,18 @@ function planHelp(k){
  return sub(text+(optional?' Seuraava perustreeni pysyy samana.':' Vuorottele K1 ja K2.'))
 }
 
-const cap={fpp:245,hs:160},pair='pu hp vi si rear bk hk'.split(' '),sideable='ko oj fp bs slc pal'.split(' ');
+const pullRange={av:[12,20],lat:[8,12],lv:[8,12]};
+const cap={fpp:245,hs:160,av:105},pair='pu hp vi si rear bk hk'.split(' '),sideable='ko oj fp bs slc pal'.split(' ');
 const group={etureisi:'Etureidet',takareisi:'Takareidet',rinta:'Rinta',hartiat:'Hartiat',kadet:'Kädet',selka:'Selkä',pakara:'Pakarat',keskivartalo:'Keskivartalo',pohkeet:'Pohkeet',lonkka:'Lonkat'};
 const $=q=>document.querySelector(q),esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x])),fmt=n=>Number(n).toLocaleString('fi-FI',{maximumFractionDigits:2}),pad=n=>String(n).padStart(2,'0'),iso=(d=new Date())=>[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-'),offset=(day,n)=>{let d=new Date(day+'T12:00:00');d.setDate(d.getDate()+n);return iso(d)},date=s=>s.split('-').reverse().map(Number).join('.'),now=()=>Date.now(),clock=s=>Math.floor(s/60)+':'+pad(s%60),clean=s=>String(s??'').trim().slice(0,32);
-const today=()=>iso(),monday=()=>offset(today(),-((new Date().getDay()+6)%7)),key='treeni_sali_v35',priorKey='treeni_sali_v34',oldKey='treenikirja_v2',own=(o,k)=>Object.hasOwn(o,k);
-const blank=()=>({version:35,reviews:{},checks:{},benchmarks:{},currentWeek:1,sessions:[],measurements:[],goals:{body:[],strength:[],rehab:[]},sideMode:{},prefs:{},pressMap:{},active:null,next:0,stay:false});
+const today=()=>iso(),monday=()=>offset(today(),-((new Date().getDay()+6)%7)),key='treeni_sali_v36',priorKey='treeni_sali_v35',oldKey='treenikirja_v2',own=(o,k)=>Object.hasOwn(o,k);
+const blank=()=>({version:36,pullGoals:[5,8,10,12,15],reviews:{},checks:{},benchmarks:{},currentWeek:1,sessions:[],measurements:[],goals:{body:[],strength:[],rehab:[]},sideMode:{},prefs:{},pressMap:{},active:null,next:0,stay:false});
 const allSets=e=>e.bilateral?[...e.setsL,...e.setsR]:e.sets;
 function parse(input){
  const x=JSON.parse(input),check=(test)=>{if(!test)throw Error('Virheellinen tai tuntematon tiedostomuoto')};
- check(x && [2,31,32,33,34,35].includes(x.version??x.programVersion) && Array.isArray(x.sessions)&&Array.isArray(x.measurements)&&x.goals);
+ check(x && [2,31,32,33,34,35,36].includes(x.version??x.programVersion) && Array.isArray(x.sessions)&&Array.isArray(x.measurements)&&x.goals);
  const d=blank();for(let k of Object.keys(d))if(own(x,k)&&k!=='version')d[k]=x[k];
- check(d.pressMap&&typeof d.pressMap==='object'&&Object.values(d.pressMap).every(v=>['press1','press2','fpp','old-press'].includes(v)));if(![31,32,33,34,35].includes(x.version)){const last=d.sessions.at(-1)?.day;if(/^K[123]$/.test(last))d.next=Number(last[1])%3}check(Number.isInteger(d.currentWeek)&&Number.isInteger(d.next)&&plan[d.next]&&typeof d.prefs==='object'&&d.prefs&&d.sideMode&&typeof d.sideMode==='object');
+ check(d.pressMap&&typeof d.pressMap==='object'&&Object.values(d.pressMap).every(v=>['press1','press2','fpp','old-press'].includes(v)));if(![31,32,33,34,35,36].includes(x.version)){const last=d.sessions.at(-1)?.day;if(/^K[123]$/.test(last))d.next=Number(last[1])%3}check(Number.isInteger(d.currentWeek)&&Number.isInteger(d.next)&&plan[d.next]&&typeof d.prefs==='object'&&d.prefs&&d.sideMode&&typeof d.sideMode==='object');
  for(const s of d.sessions){check(typeof s.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s.date)&&Array.isArray(s.exercises));for(const e of s.exercises){check(typeof e.name==='string'&&(!e.id||typeof e.id==='string')&&(!e.bilateral||(Array.isArray(e.setsL)&&Array.isArray(e.setsR)))&&Array.isArray(allSets(e)));for(const t of allSets(e))check(validEffort(t.effort)&&Number.isFinite(t.reps)&&Number.isFinite(t.weight??0))}}
  for(const m of d.measurements)check(typeof m.date==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(m.date)&&typeof m.goalId==='string'&&Number.isFinite(m.value));
  for(const k of ['body','rehab','strength'])check(Array.isArray(d.goals[k])&&d.goals[k].every(g=>typeof g.id==='string'&&Array.isArray(g.targets)));
@@ -73,14 +80,16 @@ function parse(input){
  check(d.benchmarks&&typeof d.benchmarks==='object'&&Object.entries(d.benchmarks).every(([k,v])=>/^2027-\d\d-\d\d$/.test(k)&&typeof v==='string'&&v.length<=250));
  if(d.active){const a=d.active;check(!a.mode||['start','base','light'].includes(a.mode));check(Number.isInteger(a.day)&&plan[a.day]&&Number.isInteger(a.pos)&&Array.isArray(a.items)&&a.items[a.pos]&&Number.isFinite(a.start)&&Number.isFinite(a.end));
  for(const e of a.items){check(own(CAT,e.id)&&typeof e.options==='string'&&e.options.split(' ').every(i=>own(CAT,i))&&Array.isArray(e.rows)&&e.rows.some(t=>!t.warm)&&typeof e.seat==='string'&&Number.isFinite(e.step)&&e.rows.every(t=>validEffort(t.effort)&&Number.isFinite(t.weight)&&Number.isFinite(t.reps)&&(!t.prev||(Number.isFinite(t.prev.weight)&&Number.isFinite(t.prev.reps)))&&['','L','R'].includes(t.side))&&Number.isInteger(e.rest)&&Number.isFinite(e.low)&&Number.isFinite(e.high))}}
- if(x.version!==35||d.next===2)d.next=0;
+ check(validPullGoals(d.pullGoals));
+ for(const m of d.measurements.filter(m=>m.goalId==='pullups'))check(validPullValue(m.value)&&validPullDate(m.date));
+ if(![35,36].includes(x.version)||d.next===2)d.next=0;
  return d;
 }
 let db=blank(),page='home',pane='',metric='wt',day=0,short=false,notice,lock,blocked=false,changed=false,stored=null;
 function warn(s){$('#warn').textContent=s}
 function toast(s){$('#note').textContent=s;clearTimeout(notice);notice=setTimeout(()=>$('#note').textContent='',2900)}
 function boot(){
- try{stored=localStorage.getItem(key);let src=stored||localStorage.getItem(priorKey)||localStorage.getItem('treeni_sali_v33')||localStorage.getItem('treeni_sali_v32')||localStorage.getItem('treeni_sali_v31')||localStorage.getItem(oldKey);if(src)db=parse(src);day=db.next}
+ try{stored=localStorage.getItem(key);let src=stored||localStorage.getItem(priorKey)||localStorage.getItem('treeni_sali_v34')||localStorage.getItem('treeni_sali_v33')||localStorage.getItem('treeni_sali_v32')||localStorage.getItem('treeni_sali_v31')||localStorage.getItem(oldKey);if(src)db=parse(src);day=db.next}
  catch{blocked=true;warn('Tietoja ei voitu avata. Tallennus on estetty. Tarkista selaimen tallennustila ja varmuuskopio.')}
 }
 function save(){
@@ -103,7 +112,7 @@ function restore(raw){
 }
 // Keep original data intact. Resolve names only in the history view.
 // Original sessions remain the source of truth. Only corrected views are used for comparisons.
-const paired={pu:'cp',vi:'ip',hp:'spm',cp:'pu',ip:'vi',spm:'hp',si:'slc',bk:'bcm'};
+const paired={av:'lat',lat:'av',pu:'cp',vi:'ip',hp:'spm',cp:'pu',ip:'vi',spm:'hp',si:'slc',bk:'bcm'};
 const logKey=(s,i)=>String(s.id)+'/'+i;
 const validFix=v=>typeof v==='string'&&(['hold','original'].includes(v)||(/^[a-z0-9]+:[12]$/.test(v)&&own(CAT,v.split(':')[0])));
 function optionsFor(x){
@@ -227,14 +236,14 @@ function recent(id,seat,side,split){
 }
 function build(spec,id=spec[0].split(' ')[0],n=spec[1],override={}){
  const [options,,lo,hi,rest]=spec,pref=db.prefs[id]||{},seat=override.seat??pref.seat??history().reverse().find(x=>x.id===id)?.seat??'';
- const split=!!(override.split??db.sideMode[id]??history().reverse().find(x=>x.id===id)?.e.bilateral??['ko','bs','fp'].includes(id)),low=id==='pl'?30:lo,high=id==='pl'?60:hi;
+ const split=!!(override.split??db.sideMode[id]??history().reverse().find(x=>x.id===id)?.e.bilateral??['ko','bs','fp'].includes(id)),[low,high]=pullRange[id]||(id==='pl'?[30,60]:[lo,hi]);
  const mode=override.mode||db.active?.mode||'base';const step=Number(pref.step)||(pair.includes(id)?1:2.5),rows=[];
  for(const side of split?['L','R']:['']){
  const last=recent(id,seat,side,split),ss=last?.sets||[],fresh=last&&last.date>=offset(today(),-28),basis=assess(ss,last?.feel,Math.max(n,last?.planned||n)),eligible=mode==='base'&&fresh&&last.standard&&basis==='advance'&&ss.length>=Math.max(n,last.planned||n)&&ss.every(t=>t.reps>=low),up=eligible&&id!=='pl'&&ss.every(t=>t.reps>=high&&t.weight>0&&t.weight===ss[0].weight&&t.weight+step<=(cap[id]||Infinity));
  let raised=0;
  for(let i=0;i<n;i++){
  const prev=ss[i],w=prev?.weight??ss.at(-1)?.weight??0;
- let reps=low;
+ let reps=id==='lat'&&!last&&mode!=='light'?10:low;
  if(prev&&!up){reps=Math.min(high,prev.reps);if(eligible&&reps<high&&raised<2){reps=Math.min(high,reps+(id==='pl'?5:1));raised++}}
  const reset=mode==='light'||(last&&!fresh)||last?.unverified;
  const reduce=basis==='heavy'&&w>step&&id!=='pl';
@@ -301,6 +310,9 @@ function training(){
  return row(ic('back','home','Koti'),'<b>K'+(a.day+1)+' · '+(a.short?'Pikatreeni':titleFor(a.day,a))+'</b><strong id="elapsed" class="sub"></strong>')+
  '<div class="progress">'+a.items.map((v,i)=>'<i class="'+(complete(v)?'ok':i===a.pos?'here':'')+'"></i>').join('')+'</div>'+
  heading((modeNames[a.mode]||'Treeni')+' · '+num+' / '+a.items.length,CAT[id][0],ic('swap','swap','Vaihda liikettä'))+
+ (id==='av'?sub('Neutraali ote, jos mahdollista. Lisää toistoja samalla painolla. Pakan raja on 105 kg.'):
+  id==='lat'?sub('Myötäote hieman hartioita leveämmältä.'+(!first&&a.mode!=='light'?' Valitse oma aloituspaino kymmenelle toistolle.':' Säädä painoporras taljan mukaan.')):
+  id==='lv'?sub('Avustetut sarjat kirjataan tähän. Kirjaa puhtaan leuanvedon testi erikseen Kehitys-välilehdellä.'):'')+
  (['pu','vi','hp'].includes(id)?sub('Käsipainot · kg per käsi. Laite käytössä? Vaihda liike ↔.') : ['cp','ip','spm'].includes(id)?sub('Laite · kirjaa kokonaispaino molemmilta puolilta.'):'')+
  row(sub((work(e).length/(e.split?2:1))+' × '+e.low+'–'+e.high+(e.split?' / puoli':'')+(max?' · enint. '+max+' kg':'')),b('config','Penkki '+esc(e.seat||'–')+' · Säädä','bare'))+
  (a.program==='upper35'?sub((id==='pl'?'Päätä sarja ennen asennon pettämistä':'Jätä '+reserve(id)+' toistoa varastoon')+' · lepo '+e.rest+' s'):'')+
@@ -392,12 +404,77 @@ function benchmark(id){
  const flag=last.s.date===first.s.date?'Lähtö':stable?'Tarkista':(w===bw&&r>br)||(w>bw&&r>=br)?'Nousu':w===bw&&r===br?'Sama':'Vertaa';
  return item('track:e:'+id,CAT[id][0]+(last.seat?' · '+esc(last.seat):''),date(first.s.date)+' '+pairTxt(first)+(first===last?'':'<br>'+date(last.s.date)+' '+pairTxt(last)),flag)
 }
+// Keep strict bodyweight tests separate from exercise logs, including assisted reps.
+const pullDates=['2027-03-31','2027-06-30','2027-09-30','2027-12-31'];
+const validPullValue=n=>Number.isInteger(n)&&n>=0&&n<=999;
+const validPullDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d)&&offset(d,0)===d;
+const validPullGoals=g=>Array.isArray(g)&&g.length===5&&g.every((n,i)=>validPullValue(n)&&n>0&&(!i||n>=g[i-1]));
+function pullData(){
+ return db.measurements.filter(m=>m.goalId==='pullups'&&m.date<=today()).sort((a,b)=>a.date.localeCompare(b.date))
+}
+function pullTarget(i){
+ const g=db.pullGoals;
+ return g[i]+(i===3&&g[4]!==g[3]?'–'+g[4]:'')+' toistoa'
+}
+function pullSteps(ms){
+ return '<div class="pullSteps">'+pullDates.map((end,i)=>{
+ const best=ms.reduce((top,m)=>m.date<=end&&m.date>='2026-12-01'?Math.max(top,m.value):top,-1);
+ const hit=best>=db.pullGoals[i];
+ return '<div class="'+(hit?'hit':'')+'">'+sub(['Maalis','Kesä','Syys','Joulu'][i])+'<b>'+pullTarget(i).split(' ')[0]+'</b>'+(hit?'<span aria-label="Saavutettu">✓</span>':'')+'</div>'
+ }).join('')+'</div>'
+}
+function pullSummary(year){
+ const ms=pullData(),last=ms.at(-1),i=pullDates.findIndex(d=>d>=today());
+ const title=last?'Viimeksi '+last.value+' · '+date(last.date)+' · Ennätys '+Math.max(...ms.map(m=>m.value)):'Kirjaa lähtötaso ennen selkäliikkeitä';
+ return box(item('track:pullups','Leuanvetotesti',title)+(year?pullSteps(ms)+sub('Alustavat tavoitteet · puhtaat toistot vuonna 2027'):'')+
+ (year&&i>=0?sub('Seuraava tarkistus '+date(pullDates[i])+' · '+pullTarget(i)):''))
+}
+function pullCard(){
+ const ms=pullData(),first=ms[0],last=ms.at(-1);
+ const delta=last?last.value-first.value:0;
+ return '<section class="box" id="pullCard"><h2>Leuanvetotesti</h2>'+gap+
+ sub('Testaa levänneenä lämmittelyn jälkeen ennen selkäliikkeitä. Käytä samaa otetta. Suorilta käsiltä leuka tangon yli, ilman heilautusta, avustusta tai lisäpainoa.')+gap+
+ '<div class="pullInputs"><label>Testipäivä<input id="pullDate" type="date" value="'+today()+'" max="'+today()+'"></label><label>Toistot<input id="pullReps" inputmode="numeric" placeholder="0" maxlength="3"></label></div>'+gap+
+ b('pullSave',last?'Kirjaa tulos':'Kirjaa lähtötaso','main')+gap+
+ (first?tag('Viimeisin · '+date(last.date))+chart(ms.map(m=>[m.date,m.value]),'toistoa')+
+ sub('Lähtötaso '+first.value+' · '+date(first.date)+(ms.length>1?' · Muutos '+(delta>0?'+':'')+delta:''))
+ :sub('Myös 0 on tulos. Ensimmäinen testi on lähtötasosi.'))+gap+
+ '<h3>Välitavoitteet 2027</h3>'+pullSteps(ms)+
+ sub('Alustavat tavoitteet. ✓ tarkoittaa, että saavutit vähintään tavoitteen alarajan joulukuun 2026 alun ja kyseisen kuukauden lopun välillä.')+
+ '<details class="details"><summary>Muokkaa tavoitteita</summary><div class="stack">'+
+ db.pullGoals.map((v,i)=>'<label>'+['Maaliskuu','Kesäkuu','Syyskuu','Joulukuun alaraja','Joulukuun yläraja'][i]+'<input id="pullG'+i+'" inputmode="numeric" maxlength="3" value="'+v+'"></label>').join('')+
+ b('pullGoals','Tallenna tavoitteet')+'</div></details>'+
+ (last?'<details class="details"><summary>Testihistoria · '+ms.length+'</summary>'+sub('Korjaa tulos kirjaamalla sama päivä uudelleen.')+
+ ms.slice().reverse().map(m=>row(sub(date(m.date)),'<b>'+m.value+' toistoa</b>'+b('pullDelete:'+m.date,'Poista','bare','Poista testi '+date(m.date)))).join('')+'</details>':'')+'</section>'
+}
+function editPull(k,v){
+ const prior=db.measurements,goals=db.pullGoals;
+ const read=id=>{const val=$(id).value.trim();return /^\d{1,3}$/.test(val)?Number(val):NaN};
+ if(k==='pullGoals'){
+ const g=goals.map((_,i)=>read('#pullG'+i));
+ if(!validPullGoals(g))return toast('Syötä positiiviset kokonaisluvut pienimmästä suurimpaan.');
+ db.pullGoals=g
+ }else{
+ const d=k==='pullSave'?$('#pullDate').value:v;
+ if(!validPullDate(d)||d>today())return toast('Tarkista testipäivä');
+ const matches=m=>m.goalId==='pullups'&&m.date===d;
+ const old=prior.find(matches),n=read('#pullReps');
+ if(k==='pullSave'&&!validPullValue(n))return toast('Kirjaa toistot kokonaislukuna, myös 0 käy.');
+ if(k==='pullDelete'&&(!old||!confirm('Poista testi '+date(d)+'?')))return;
+ if(k==='pullSave'&&old&&!confirm('Korvataanko '+date(d)+' kirjattu tulos '+old.value+' → '+n+'?'))return;
+ db.measurements=prior.filter(m=>!matches(m));
+ if(k==='pullSave')db.measurements.push({goalId:'pullups',date:d,value:n})
+ }
+ if(!save()){db.measurements=prior;db.pullGoals=goals;return}
+ render();toast(k==='pullDelete'?'Testi poistettu':k==='pullGoals'?'Tavoitteet tallennettu':'Testi kirjattu')
+}
 function yearView(){
  const st=currentStage(),total=countYear(),num=stages.indexOf(st),doneN=stages.filter(s=>db.checks[s[0]]).length;
  const activeYear=today()<'2027-01-01'?'Valmistautuminen':today()>'2027-12-31'?'Yhteenveto':'Jakso '+(num+1)+' / 6';
  return heading('Treeni · 31.12.2027','Vuosi 2027',ic('close',page,'Sulje'))+
  box(tag(activeYear)+'<h2>'+st[2]+'</h2>'+gap+row('<b class="stat">'+total+' / 112</b>',sub('salipäivää vuonna 2027'))+
  '<div class="bar"><div style="width:'+Math.min(100,total*100/112)+'%"></div></div>'+sub(st[3])+gap+sub('Viimeiset 28 päivää · '+gymDays(offset(today(),-27))+' salipäivää. Pikatreeni lasketaan mukaan, samalta päivältä yksi käynti.'),'hero')+
+ pullSummary(true)+
  box('<h2>Kehon seuranta</h2>'+bodyTrend('wt')+bodyTrend('waist')+sub('Painossa verrataan seitsemän päivän keskiarvoja. Jos vyötärö pienenee ja voima säilyy, pidä suunta.'))+
  box('<h2>Ylävartalon vertailu</h2>'+sub('Kolmen ensimmäisen työsarjan toistot yhteensä. Sama asetus ja paino. Pystypunnerrus K2-treenistä, muut K1-treenistä. Käsipainot per käsi.')+anchors.map(benchmark).join('')+sub('Vertaa tekniikkaa ja toistovaraa. Tarkista tarkoittaa, ettei toistomäärä kasvanut kolmella viime kerralla samalla painolla. Katso ensin palautuminen. Eri asetuksella syntyy uusi vertailutaso.'))+
  box('<details class="details"><summary>Jalkojen voimataso</summary>'+['ky','fpp'].map(benchmark).join('')+'</details>')+
@@ -408,7 +485,7 @@ function yearView(){
  }).join('')+
  sub('Käyntitavoitteet ovat kumulatiivisia. Älä kiri väliin jäänyttä treeniä. Arvioi tilanne ja jatka kierrosta.')+gap+guide2027()
 }
-const blocks=[["Viikko käytännössä",["Varaa K1 esimerkiksi maanantaille ja K2 torstaille. Jatka aina seuraavasta perustreenistä, jos viikko jää lyhyeksi. K3 on vapaaehtoinen lisätreeni. Tee se vain, jos molemmat perustreenit on jo tehty ja välissä sekä seuraavaan treeniin jää vähintään yksi lepopäivä.","Aloita muutamalla minuutilla kevyttä liikettä ja tee pääliikkeisiin asteittain raskaammat lämmittelysarjat. Kiireessä tee kolme ensimmäistä liikettä. Jos laite on varattu, avaa Järjestys. Voit siirtää liikkeen, palata siihen tai vaihtaa vaihtoehtoon.","Tavoittele viikon mittaan yhteensä 150 minuuttia reipasta liikkumista. Esimerkiksi viisi puolen tunnin kävelyä tai vastaava määrä pyöräilyä. Myös reipas arkiliikunta ja muu liikunta lasketaan. Jätä aikaa palauttavalle unelle."]],["Kahdeksan viikon jakso",["Viikot 1–2. Tee kaksi perustreeniä viikossa ja vakioi asetukset. Ensimmäiset neljä perustreeniä ratkaisevat totuttelun keston.","Viikot 3–4. Käytä ohjelman sarjamääriä ja jätä pääliikkeissä noin kaksi toistoa varastoon. Lisää ensin toistoja.","Viikot 5–7. Jatka perustreenien nousua. Kokeile K3:a vain hyvällä palautumisella. Jos seuraavan K1:n taso heikkenee toistuvasti, jätä K3 pois.","Viikko 8. Vertaa saman liikkeen ensimmäisiä normaaleja sarjoja uusimpiin. Jos palautuminen on heikentynyt, valitse Kevennä tänään 1–2 treenissä. Muussa tapauksessa jatka tavallisesti."]],["Milloin painoa lisätään?",["Aloita neljällä totuttelukerralla. Tee K1 ja K2 kahdesti, enintään kaksi työsarjaa liikettä kohti ja kolme toistoa varastoon. Totutteluun lasketaan vähintään kolmen liikkeen perustreenit. Myös vähintään 15 päivän tauon jälkeen ensimmäinen käynti on kevyempi. Lämmittelyt kirjataan erikseen.","Normaalisti jätä 1–3 toistoa varastoon. Helppo tarkoittaa vähintään neljää, sopiva kahta tai kolmea ja raskas yhtä. Valitse kuitatulle sarjalle halutessasi arvio. Hallittu 0 tarkoittaa onnistunutta viimeistä puhdasta toistoa. Valitse Tekniikka petti, jos suoritus hajosi, tai Liian raskas, jos paino esti selvästi tavoitteen. Valinta tallentuu sarjalle ja on muokattavissa treenin aikana.","Hallittu 0 säilyttää kuorman ilman automaattista korotusta. Jos tekniikka petti, tarkista paino. Liian raskaaksi merkityn sarjan jälkeen seuraavaan treeniin ehdotetaan samalle puolelle yhtä porrasta pienempää kuormaa, jos se on mahdollista. Kevennyksessä ja pitkän tauon jälkeen kuorma valitaan itse.","Jos kaikki suunnitellut sarjat onnistuivat, viimeinen oli helppo tai sopiva eikä aiemmissa ollut raskaita tai epäonnistuneita sarjoja, appi tavoittelee enintään kahta lisätoistoa per puoli. Kun kaikki sarjat yltävät ylärajaan samalla painolla, kokeile pienintä mahdollista korotusta. Palaa toistoalueen alapäähän. Vaihda korotus asetuksista laitteen mukaan.","Esimerkiksi 3 × 6–10 käsipainopenkissä etene 8 + 8 + 7 → 9 + 9 + 7. Kun 10 + 10 + 10 onnistuu hallitusti, kokeile seuraavaa painoa. Jos et pääse alarajaan, pienennä kuormaa. Älä pakota ehdotusta."]],["Laite, liikerata ja takareisi",["Kirjaa penkin asetus ennen ensimmäistä sarjaa. Vakioi jalkojen paikka ja hallittu liikerata. Kun 245 kg:n prässi tai 160 kg:n hack tulee vastaan, kehitä ensin toistoja. Jos muutat asentoa tai liikerataa, aloita uusi vertailu selvästi kevyemmällä kuormalla. Levypainoprässit ovat omia liikkeitään.","Pidä Romanian maastaveto ohjelmassa vain, jos se sopii nykyisiin kuntoutusohjeisiisi ja onnistuu hallitusti. Seuraa reidenkoukistuksessa puolten tuntumaa ja seuraavan päivän oireita. Väsyneenä ei tarvitse edetä.","Jos takareisi kipeytyy uudella tavalla, voima heikkenee äkillisesti tai oire jää päälle, keskeytä oireileva liike. Pyydä hoitavalta ammattilaiselta arvio ennen kuorman kasvattamista."]],["Miten kevennän?",["Yksi huono treeni ei vaadi ohjelman vaihtamista. Jos tulos heikkenee useassa liikkeessä kahdella peräkkäisellä kerralla ja palautuminen on heikkoa, käytä kevennystä 1–2 treenissä, huolehdi unesta ja syö riittävästi.","Valitse ennen aloitusta Kevennä tänään. Tee yksi helppo työsarja per liike ja valitse kuorma itse. Kevennys ei korvaa normaalin treenin vertailua. Jos kuormitus jatkuu, vähennä harjoittelua ja selvitä syy."]],["Ravinto ja kehon seuranta",["Ensimmäiset kaksi viikkoa seuraa tavallista arkea. Punnitse 3–7 aamuna viikossa samoissa olosuhteissa. Mittaa vyötärö viikoittain samasta kohdasta rennon uloshengityksen lopussa.","Pidä ateriarytmi tasaisena. Syö päivittäin monipuolisesti ja jaa proteiini usealle aterialle. Terveelle aikuiselle käytännöllinen lähtökohta on noin 1,6 g proteiinia painokiloa kohti vuorokaudessa. Huolehdi myös hiilihydraateista treenipäivinä.","Arvioi kehitystä 3–4 viikon jaksoissa. Jos vyötärö pienenee ja voima säilyy, jatka. Jos mikään ei muutu ja rasvan vähentäminen on edelleen tarpeen, pienennä yhtä energiapitoista annosta tai lisää pari lyhyttä kävelyä viikkoon. Muuta vain yhtä asiaa kerrallaan.","Jos paino putoaa yli puoli kiloa viikossa useita viikkoja tai suorituskyky ja vire laskevat, lisää syömistä ja arvioi kuormitus. Palaa ylläpitoon ennen seuraavaa nousujaksoa."]],["Kuukauden tarkistus",["Katso viimeiset neljä viikkoa. Toteutuiko vähintään kahdeksan salipäivää? Onko vyötärö muuttunut? Miltä treenipäivät ja arki tuntuvat? Tarkista erityisesti unen, ruokahalun ja takareiden muutokset.","Seuraa käsipainopenkkiä, pystypunnerrusta, sivunostoja ja rintatuettua soutua. Vertaa kolmen ensimmäisen työsarjan toistoja samalla painolla, asetuksella ja toistovaralla. Kyykky ja prässi näyttävät, miten jalkojen voima säilyy.","Jos kolme saman liikkeen harjoitusta junnaa, tarkista ensin tekniikka, lepo ja toistovara. Säädä yhtä asiaa kerrallaan. Kirjoita seuraavan välietapin kohtaan, mikä muuttuu."]]],sources=[["ACSM · voimaharjoittelu 2026","https://acsm.org/resistance-training-guidelines-update-2026/"],["UKK-instituutti · aikuisten liikkuminen","https://ukkinstituutti.fi/liikkuminen/liikkumisen-suositukset/aikuisten-liikkumisen-suositus/"],["Terve urheilija · energiaravintoaineet","https://terveurheilija.fi/wp-content/uploads/2022/09/Energiaravintoaineet-infograafit.pdf"],["Terve urheilija · painonhallinta","https://terveurheilija.fi/urheilijan-ravitsemus/painonhallinta/"],["Mass General Brigham · takareiden kuntoutus","https://www.massgeneral.org/assets/mgh/pdf/orthopaedics/sports-medicine/physical-therapy/rehabilitation-protocol-for-proximal-hamstring-tendon.pdf"]];
+const blocks=[["Viikko käytännössä",["Varaa K1 esimerkiksi maanantaille ja K2 torstaille. Jatka aina seuraavasta perustreenistä, jos viikko jää lyhyeksi. K3 on vapaaehtoinen lisätreeni. Tee se vain, jos molemmat perustreenit on jo tehty ja välissä sekä seuraavaan treeniin jää vähintään yksi lepopäivä.","Aloita muutamalla minuutilla kevyttä liikettä ja tee pääliikkeisiin asteittain raskaammat lämmittelysarjat. Kiireessä tee kolme ensimmäistä liikettä. Jos laite on varattu, avaa Järjestys. Voit siirtää liikkeen, palata siihen tai vaihtaa vaihtoehtoon.","Tavoittele viikon mittaan yhteensä 150 minuuttia reipasta liikkumista. Esimerkiksi viisi puolen tunnin kävelyä tai vastaava määrä pyöräilyä. Myös reipas arkiliikunta ja muu liikunta lasketaan. Jätä aikaa palauttavalle unelle."]],["Kahdeksan viikon jakso",["Viikot 1–2. Tee kaksi perustreeniä viikossa ja vakioi asetukset. Ensimmäiset neljä perustreeniä ratkaisevat totuttelun keston.","Viikot 3–4. Käytä ohjelman sarjamääriä ja jätä pääliikkeissä noin kaksi toistoa varastoon. Lisää ensin toistoja.","Viikot 5–7. Jatka perustreenien nousua. Kokeile K3:a vain hyvällä palautumisella. Jos seuraavan K1:n taso heikkenee toistuvasti, jätä K3 pois.","Viikko 8. Vertaa saman liikkeen ensimmäisiä normaaleja sarjoja uusimpiin. Jos palautuminen on heikentynyt, valitse Kevennä tänään 1–2 treenissä. Muussa tapauksessa jatka tavallisesti."]],["Milloin painoa lisätään?",["Aloita neljällä totuttelukerralla. Tee K1 ja K2 kahdesti, enintään kaksi työsarjaa liikettä kohti ja kolme toistoa varastoon. Totutteluun lasketaan vähintään kolmen liikkeen perustreenit. Myös vähintään 15 päivän tauon jälkeen ensimmäinen käynti on kevyempi. Lämmittelyt kirjataan erikseen.","Normaalisti jätä 1–3 toistoa varastoon. Helppo tarkoittaa vähintään neljää, sopiva kahta tai kolmea ja raskas yhtä. Valitse kuitatulle sarjalle halutessasi arvio. Hallittu 0 tarkoittaa onnistunutta viimeistä puhdasta toistoa. Valitse Tekniikka petti, jos suoritus hajosi, tai Liian raskas, jos paino esti selvästi tavoitteen. Valinta tallentuu sarjalle ja on muokattavissa treenin aikana.","Hallittu 0 säilyttää kuorman ilman automaattista korotusta. Jos tekniikka petti, tarkista paino. Liian raskaaksi merkityn sarjan jälkeen seuraavaan treeniin ehdotetaan samalle puolelle yhtä porrasta pienempää kuormaa, jos se on mahdollista. Kevennyksessä ja pitkän tauon jälkeen kuorma valitaan itse.","Jos kaikki suunnitellut sarjat onnistuivat, viimeinen oli helppo tai sopiva eikä aiemmissa ollut raskaita tai epäonnistuneita sarjoja, appi tavoittelee enintään kahta lisätoistoa per puoli. Kun kaikki sarjat yltävät ylärajaan samalla painolla, kokeile pienintä mahdollista korotusta. Palaa toistoalueen alapäähän. Vaihda korotus asetuksista laitteen mukaan.","Esimerkiksi 3 × 6–10 käsipainopenkissä etene 8 + 8 + 7 → 9 + 9 + 7. Kun 10 + 10 + 10 onnistuu hallitusti, kokeile seuraavaa painoa. Jos et pääse alarajaan, pienennä kuormaa. Älä pakota ehdotusta."]],["Alasvedot ja leuanveto",["K1 · Gym80. Tee 2 × 12–20 neutraalilla otteella, jos kahvat sallivat. Kun 105 kg on käytössä, lisää toistoja. Kun saat 2 × 20 hallitusti, pidä tulos yllä tai vaihda ylätaljaan.","K2 · Ylätalja. Tee 3 × 8–12 hieman hartioita leveämmällä myötäotteella. Hae oma kuorma, jolla saat 10 puhdasta toistoa toistovaralla. Kun 3 × 12 sujuu, lisää pienin sopiva painoporras. Lepää molemmissa liikkeissä 120 sekuntia.","Laitteiden kilot ja penkin asetukset seurataan erikseen. Vaihdossa jäljellä oleva sarjamäärä säilyy ja toistoalue vaihtuu liikkeen mukaan. Totuttelussa tee enintään kaksi sarjaa.","Tee leuanvetotesti levänneenä lämmittelyn jälkeen ennen muita selkäliikkeitä. Kirjaa tulos kohdassa Kehitys → Leuanvetotesti."]],["Laite, liikerata ja takareisi",["Kirjaa penkin asetus ennen ensimmäistä sarjaa. Vakioi jalkojen paikka ja hallittu liikerata. Kun 245 kg:n prässi tai 160 kg:n hack tulee vastaan, kehitä ensin toistoja. Jos muutat asentoa tai liikerataa, aloita uusi vertailu selvästi kevyemmällä kuormalla. Levypainoprässit ovat omia liikkeitään.","Pidä Romanian maastaveto ohjelmassa vain, jos se sopii nykyisiin kuntoutusohjeisiisi ja onnistuu hallitusti. Seuraa reidenkoukistuksessa puolten tuntumaa ja seuraavan päivän oireita. Väsyneenä ei tarvitse edetä.","Jos takareisi kipeytyy uudella tavalla, voima heikkenee äkillisesti tai oire jää päälle, keskeytä oireileva liike. Pyydä hoitavalta ammattilaiselta arvio ennen kuorman kasvattamista."]],["Miten kevennän?",["Yksi huono treeni ei vaadi ohjelman vaihtamista. Jos tulos heikkenee useassa liikkeessä kahdella peräkkäisellä kerralla ja palautuminen on heikkoa, käytä kevennystä 1–2 treenissä, huolehdi unesta ja syö riittävästi.","Valitse ennen aloitusta Kevennä tänään. Tee yksi helppo työsarja per liike ja valitse kuorma itse. Kevennys ei korvaa normaalin treenin vertailua. Jos kuormitus jatkuu, vähennä harjoittelua ja selvitä syy."]],["Ravinto ja kehon seuranta",["Ensimmäiset kaksi viikkoa seuraa tavallista arkea. Punnitse 3–7 aamuna viikossa samoissa olosuhteissa. Mittaa vyötärö viikoittain samasta kohdasta rennon uloshengityksen lopussa.","Pidä ateriarytmi tasaisena. Syö päivittäin monipuolisesti ja jaa proteiini usealle aterialle. Terveelle aikuiselle käytännöllinen lähtökohta on noin 1,6 g proteiinia painokiloa kohti vuorokaudessa. Huolehdi myös hiilihydraateista treenipäivinä.","Arvioi kehitystä 3–4 viikon jaksoissa. Jos vyötärö pienenee ja voima säilyy, jatka. Jos mikään ei muutu ja rasvan vähentäminen on edelleen tarpeen, pienennä yhtä energiapitoista annosta tai lisää pari lyhyttä kävelyä viikkoon. Muuta vain yhtä asiaa kerrallaan.","Jos paino putoaa yli puoli kiloa viikossa useita viikkoja tai suorituskyky ja vire laskevat, lisää syömistä ja arvioi kuormitus. Palaa ylläpitoon ennen seuraavaa nousujaksoa."]],["Kuukauden tarkistus",["Katso viimeiset neljä viikkoa. Toteutuiko vähintään kahdeksan salipäivää? Onko vyötärö muuttunut? Miltä treenipäivät ja arki tuntuvat? Tarkista erityisesti unen, ruokahalun ja takareiden muutokset.","Seuraa käsipainopenkkiä, pystypunnerrusta, sivunostoja ja rintatuettua soutua. Vertaa kolmen ensimmäisen työsarjan toistoja samalla painolla, asetuksella ja toistovaralla. Kyykky ja prässi näyttävät, miten jalkojen voima säilyy.","Jos kolme saman liikkeen harjoitusta junnaa, tarkista ensin tekniikka, lepo ja toistovara. Säädä yhtä asiaa kerrallaan. Kirjoita seuraavan välietapin kohtaan, mikä muuttuu."]]],sources=[["ACSM · voimaharjoittelu 2026","https://acsm.org/resistance-training-guidelines-update-2026/"],["UKK-instituutti · aikuisten liikkuminen","https://ukkinstituutti.fi/liikkuminen/liikkumisen-suositukset/aikuisten-liikkumisen-suositus/"],["Terve urheilija · energiaravintoaineet","https://terveurheilija.fi/wp-content/uploads/2022/09/Energiaravintoaineet-infograafit.pdf"],["Terve urheilija · painonhallinta","https://terveurheilija.fi/urheilijan-ravitsemus/painonhallinta/"],["Mass General Brigham · takareiden kuntoutus","https://www.massgeneral.org/assets/mgh/pdf/orthopaedics/sports-medicine/physical-therapy/rehabilitation-protocol-for-proximal-hamstring-tendon.pdf"]];
 function guide2027(){return '<h2>Harjoittelun opas</h2>'+blocks.map(([title,paras])=>'<details class="box details guide"><summary>'+title+'</summary>'+paras.map(p=>'<p>'+p+'</p>').join('')+'</details>').join('')+'<details class="box details guide"><summary>Lähteet</summary>'+sub('Käyntimäärät, etenemisehdot ja jaksotus ovat tämän ohjelman tavoitteita.')+sources.map(([t,url])=>'<p><a target="_blank" rel="noopener noreferrer" href="'+url+'">'+t+'</a></p>').join('')+'</details>'}
 
 function records(logs){
@@ -439,21 +516,30 @@ function chart(data,unit){
  `<svg class="chart" viewBox="0 0 320 104" role="img" aria-label="Kehitys kirjauskerroittain"><path stroke="#394454" d="M8 14H312 M8 52H312 M8 90H312"/><polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="#93b4ff" stroke-width="3" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#93b4ff"/>`).join('')}</svg>`+row(sub(date(data[0][0])),sub(date(data.at(-1)[0])))
 }
 const detail=e=>[...(e.bilateral?['L','R']:[''])].map(side=>(side==='L'?'Vasen · ':side?'Oikea · ':'')+e['sets'+side].map(t=>(e.isTime?t.reps+' s':fmt(t.weight||0)+' × '+t.reps)+(t.effort?' ('+outcomes[t.effort][0]+')':'')).join(' / ')).join('<br>');
+function gym80Trend(logs){
+ const result=[];
+ for(const {e,s} of logs){
+  if(e.bilateral||s.mode==='light'||e.sets.length<2)continue;
+  const pair=e.sets.slice(0,2);
+  if(pair.every(t=>t.weight===cap.av))result.push([s.date,pair[0].reps+pair[1].reps])
+ }
+ return !result.length?'':gap+'<h3>Gym80 · 105 kg</h3>'+sub('Kahden ensimmäisen työsarjan toistot yhteensä. Tavoite 20 + 20. Kevennykset jäävät pois. Vertaa samalla penkin asetuksella.')+chart(result,'toistoa')+gap
+}
 function stats(){
- const h=history(),labels=new Map([['wt','Paino'],['waist','Vyötärö']]);for(const x of h)if(!x.held)labels.set('e:'+x.id,CAT[x.id]?.[0]||x.e.name);
+ const h=history(),labels=new Map([['wt','Paino'],['waist','Vyötärö'],['pullups','Leuanvetotesti']]);for(const x of h)if(!x.held)labels.set('e:'+x.id,CAT[x.id]?.[0]||x.e.name);
  const body=metric==='wt'||metric==='waist',id=metric.slice(2),logs=h.filter(x=>x.id===id),ms=db.measurements.filter(m=>m.goalId===metric).sort((a,b)=>a.date.localeCompare(b.date));
  const units=metric==='wt'?'kg':metric==='waist'?'cm':logs[0]?.e.isTime?'s':unit(id);
  const data=body?ms.map(m=>[m.date,metric==='wt'?average(ms.filter(item=>item.date<=m.date&&item.date>=offset(m.date,-6)).map(item=>item.value)):m.value]):logs.map(x=>[x.s.date,Math.max(0,...allSets(x.e).map(t=>x.e.isTime?t.reps:t.weight||0))]);
  const vol={};for(const x of h)if(x.s.date>=monday()&&x.s.date<=today()){let g=group[CAT[x.held?x.orig:x.id]?.[1]]||'Muut';vol[g]=(vol[g]||0)+(x.e.bilateral?Math.max(x.e.setsL.length,x.e.setsR.length):allSets(x.e).length)}
  const week=average(ms.filter(m=>m.date>=offset(today(),-6)&&m.date<=today()).map(m=>m.value));
  const goals=Object.values(db.goals).flat(),g=goals.find(g=>g.id===metric);
- const line=body?chart(data,units).replace('Paras lukema','Suurin'):chart(data,units);
- return heading('Seuranta','Kehitys',ic('settings','settings','Asetukset'))+teaser()+box(item('audit','Liikeoikaisut',h.filter(x=>x.corrected).length+' oikaistu · '+h.filter(x=>x.held).length+' tarkistettavaa'))+
+ const line=metric==='pullups'?'':body?chart(data,units).replace('Paras lukema','Suurin'):chart(data,units);
+ return heading('Seuranta','Kehitys',ic('settings','settings','Asetukset'))+teaser()+(metric==='pullups'?'':pullSummary(false))+box(item('audit','Liikeoikaisut',h.filter(x=>x.corrected).length+' oikaistu · '+h.filter(x=>x.held).length+' tarkistettavaa'))+
  '<select aria-label="Valitse mittari" id="metric">'+opts([...labels],metric)+'</select>'+
- box((metric==='wt'?sub('7 päivän liukuva keskiarvo'):'')+line+(metric==='wt'&&week!==null?sub('Tämänhetkinen keskiarvo · '+fmt(week)+' kg'):'')+(body?
+ (metric==='pullups'?pullCard():box((metric==='wt'?sub('7 päivän liukuva keskiarvo'):'')+line+(metric==='wt'&&week!==null?sub('Tämänhetkinen keskiarvo · '+fmt(week)+' kg'):'')+(body?
  gap+row('<input id="measure" inputmode="decimal" placeholder="Uusi arvo ('+units+')" aria-label="Uusi mittaus">',b('measure','Kirjaa'))+(g?sub('Aiempi tavoite · '+fmt(g.targets.at(-1))+' '+units):''):
- records(logs)+gap+sub('Suurin kuorma tai aika treeniä kohti. Vertaa myös penkin asetusta.')+
- '<details class="details"><summary>Katso sarjat ja asetukset</summary>'+logs.reverse().map(x=>'<p>'+date(x.s.date)+' · Penkki '+esc(x.seat||'–')+'</p>'+sub(detail(x.e))).join('')+'</details>'))+
+ (id==='av'?gym80Trend(logs):'')+records(logs)+gap+sub('Ensimmäinen kuvaaja näyttää suurimman kuorman tai ajan treeniä kohti. Vertaa myös penkin asetusta.')+
+ '<details class="details"><summary>Katso sarjat ja asetukset</summary>'+logs.reverse().map(x=>'<p>'+date(x.s.date)+' · Penkki '+esc(x.seat||'–')+'</p>'+sub(detail(x.e))).join('')+'</details>')))+
  box('<h3>Työsarjat tällä viikolla</h3>'+sub('Päälihasryhmittäin · vasen ja oikea lasketaan parina')+gap+(Object.entries(vol).sort((a,b)=>b[1]-a[1]).map(([k,v])=>row(k,'<b>'+v+'</b>')+'<div class="bar"><div style="width:'+100*v/Math.max(...Object.values(vol))+'%"></div></div>').join('')||sub('Ei vielä työsarjoja.')))+
  box(item('history','Treenihistoria',db.sessions.length+' treeniä · '+h.reduce((n,x)=>n+allSets(x.e).length,0)+' työsarjaa')+item('goals','Mittaukset ja tavoitteet',db.measurements.length+' merkintää'))
 }
@@ -461,7 +547,7 @@ function logsView(){
  const hm=new Map(history().map(x=>[x.raw,x]));
  const goals=Object.values(db.goals).flat();
  if(pane==='goals')return heading('Kehitys','Aiemmat tavoitteet',ic('close','stats','Takaisin'))+
- box(goals.map((g,i)=>item('goal:'+i,esc(g.name),g.targets.map(fmt).join(' → ')+' '+esc(g.unit),'Muokkaa')).join('')||sub('Ei aiempia tavoitteita.'))+'<h2>Mittaukset</h2>'+box(db.measurements.slice().reverse().map(m=>'<div class="item"><div>'+esc(goals.find(g=>g.id===m.goalId)?.name||m.goalId)+sub(date(m.date))+measurementBadge(m)+'</div><b>'+fmt(m.value)+'</b></div>').join(''));
+ box(goals.map((g,i)=>item('goal:'+i,esc(g.name),g.targets.map(fmt).join(' → ')+' '+esc(g.unit),'Muokkaa')).join('')||sub('Ei aiempia tavoitteita.'))+'<h2>Mittaukset</h2>'+box(db.measurements.slice().reverse().map(m=>'<div class="item"><div>'+esc(m.goalId==='pullups'?'Leuanvetotesti · toistot':goals.find(g=>g.id===m.goalId)?.name||m.goalId)+sub(date(m.date))+measurementBadge(m)+'</div><b>'+fmt(m.value)+'</b></div>').join(''));
  return heading('Kehitys','Treenihistoria',ic('close','stats','Takaisin'))+box(db.sessions.slice().reverse().map(s=>`<details class="details"><summary>${date(s.date)} · ${esc(s.day)} · ${s.exercises.reduce((n,e)=>n+allSets(e).length,0)} sarjaa</summary>${s.exercises.map(e=>fixForm(hm.get(e),true)+(e.id==='fpp'&&!e.machine&&(!hm.get(e).fix||hm.get(e).fix==='original')?'<label>Prässi<select data-machine="'+esc(s.id)+'">'+opts([['fpp','Painopakka · 245 kg'],['press1','Levypainot 1'],['press2','Levypainot 2'],['old-press','Ei tiedossa']],db.pressMap[s.id]||'fpp')+'</select></label>':'')+gap).join('')}</details>`).join('')||sub('Ei vielä treenejä.'))
 }
 document.addEventListener('toggle',event=>{
@@ -470,11 +556,11 @@ document.addEventListener('toggle',event=>{
  const x=history().find(x=>x.ref===t.dataset.fix);if(x)t.innerHTML=opts(optionsFor(x),x.fix||'original')
 },true);
 function settings(){
- return heading('Treeni · v35','Asetukset',ic('close','home','Takaisin'))+
+ return heading('Treeni · v36','Asetukset',ic('close','home','Takaisin'))+
  box('<h3>Treenit ja varmuuskopio</h3>'+sub(db.sessions.length+' treeniä · '+db.measurements.length+' mittausta')+gap+
  '<div class="stack">'+b('download','Vie varmuuskopio','main')+b('import','Tuo varmuuskopio')+b('prior','Palauta tuontia edeltävä tilanne')+sub('Tiedot ovat tämän selaimen muistissa. Säilytä myös erillinen JSON-kopio. Tuonti korvaa tässä versiossa olevat tiedot.')+'</div>')+
  box(item('wake','Pidä näyttö päällä',('wakeLock'in navigator?'Treenin aikana':'Ei tuettu tässä selaimessa'),db.stay?'Päällä':'Pois')+item('history','Treenihistoria','Muokkaa vanhojen prässien laitevalintaa'))+
- box('<h3>Fressi · Kiviruukki</h3>'+sub('Vanhat kahden jalan prässit oletetaan painopakkalaitteella tehdyiksi. Penkin asetus jää avoimeksi, jos sitä ei ole kirjattu. Levypainolaitteet 1 ja 2 seurataan erikseen.'))
+ box('<h3>Fressi · Kiviruukki</h3>'+sub('Aiempien alasvetolaitteen kirjausten oletus on Gym80. Voit vaihtaa yksittäisen kirjauksen ylätaljaksi liikeoikaisuissa. Vanhat kahden jalan prässit oletetaan painopakkalaitteella tehdyiksi. Penkin asetus jää avoimeksi, jos sitä ei ole kirjattu. Levypainolaitteet 1 ja 2 seurataan erikseen.'))
 }
 
 function tick(){
@@ -515,7 +601,8 @@ function act(cmd){
  if(['settings','history','goals','audit'].includes(k))return go(page,k);
  if(k==='start')return start();
  if(k==='year')return go(page,'year');
- if(k==='track'){metric=cmd.slice(6);return go('stats')}
+ if(k==='track'){metric=cmd.slice(6);go('stats');if(metric==='pullups')$('#pullCard')?.scrollIntoView();return}
+ if(k==='pullSave'||k==='pullDelete'||k==='pullGoals')return editPull(k,v);
  if(k==='light'&&!a){light=!light;render();return}
  if(k==='memo'||k==='review'){
  const d=stages[+v][0],note=$('#log'+v);db.benchmarks[d]=note.value.slice(0,250);
@@ -527,7 +614,7 @@ function act(cmd){
  if(k==='day')day=+v;
  if(k==='import')return $('#file').click();
  if(k==='download')return download();
- if(k==='prior'){try{let raw=localStorage.getItem(key+'_prior');if(!raw)return toast('Ei aiempaa tuontia');restore(raw)}catch{toast('Palautus ei onnistunut')}return}
+ if(k==='prior'){try{let raw=localStorage.getItem(key+'_prior')||localStorage.getItem(priorKey+'_prior');if(!raw)return toast('Ei aiempaa tuontia');restore(raw)}catch{toast('Palautus ei onnistunut')}return}
  if(k==='wake')db.stay=!db.stay;
  if(k==='goal'){
  const g=Object.values(db.goals).flat()[+v],raw=prompt('Viimeinen tavoite · '+g.name,g.targets.at(-1));if(!raw)return;
@@ -543,7 +630,7 @@ function act(cmd){
  if(['config','swap','summary','list','extra'].includes(k))return go('train',k);
  if(k==='select'){a.pos=+v;pane='';top=true}
  if(k==='choose'){if(v===e.id)return go('train');changeTo(v);top=true}
- if(k==='new'){a.items.push(build([v,3,8,12,90]));a.pos=a.items.length-1;pane='';top=true}
+ if(k==='new'){a.items.push(build([v,3,8,12,pullRange[v]?120:90]));a.pos=a.items.length-1;pane='';top=true}
  if(k==='apply'){
  const seat=clean($('#seat').value),rest=num($('#rest').value),step=num($('#step').value),split=$('#split')?$('#split').value==='1':e.split;
  if(!Number.isInteger(rest)||rest<0||rest>900||!(step>0&&step<=100))return toast('Salli 0–900 sekuntia ja 0,01–100 kg');
