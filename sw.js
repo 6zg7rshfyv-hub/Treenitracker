@@ -1,5 +1,5 @@
 const ROOT=self.registration.scope;
-const CACHE='treeni-sali-33.0-'+ROOT;
+const CACHE='treeni-sali-34.0-'+ROOT;
 const files=['./','./index.html','./manifest.webmanifest','./treeni.svg'].map(s=>new URL(s,ROOT).href);
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const c=await caches.open(CACHE);
